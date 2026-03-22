@@ -132,9 +132,24 @@ async function predictWebcam() {
         // 결과(랜드마크)가 있으면 화면에 그리기
         if (results.landmarks && results.landmarks.length > 0) {
             for (const landmarks of results.landmarks) {
-                // 1. 관절을 이어주는 선(뼈대)을 제일 먼저 그리기 (형광 레이저 느낌)
-                canvasCtx.strokeStyle = "#00ff00"; // 눈에 띄는 형광 녹색
-                canvasCtx.lineWidth = 6;           // 두꺼운 뼈대
+                // 각 관절(점) 그리기
+                for (let i = 0; i < landmarks.length; i++) {
+                    const landmark = landmarks[i];
+                    const x = landmark.x * canvasElement.width;
+                    const y = landmark.y * canvasElement.height;
+                    
+                    canvasCtx.beginPath();
+                    canvasCtx.arc(x, y, 5, 0, 2 * Math.PI);
+                    canvasCtx.fillStyle = "#3b82f6"; // 파란색 노드
+                    canvasCtx.fill();
+                    canvasCtx.lineWidth = 2;
+                    canvasCtx.strokeStyle = "#ffffff";
+                    canvasCtx.stroke();
+                }
+                
+                // 관절을 이어주는 선(뼈대) 그리기
+                canvasCtx.strokeStyle = "rgba(96, 165, 250, 0.7)"; // 반투명 파란 뼈대
+                canvasCtx.lineWidth = 3;
                 canvasCtx.lineCap = "round";
                 canvasCtx.lineJoin = "round";
 
@@ -149,23 +164,6 @@ async function predictWebcam() {
                     canvasCtx.beginPath();
                     canvasCtx.moveTo(start.x * canvasElement.width, start.y * canvasElement.height);
                     canvasCtx.lineTo(end.x * canvasElement.width, end.y * canvasElement.height);
-                    canvasCtx.stroke();
-                }
-
-                // 2. 각 관절 위치마다 큰 노드(점) 그리기
-                for (let i = 0; i < landmarks.length; i++) {
-                    const landmark = landmarks[i];
-                    const x = landmark.x * canvasElement.width;
-                    const y = landmark.y * canvasElement.height;
-                    
-                    canvasCtx.beginPath();
-                    canvasCtx.arc(x, y, 8, 0, 2 * Math.PI); // 크기 8의 큰 노드
-                    canvasCtx.fillStyle = "#ff0000"; // 빨간 노드
-                    canvasCtx.fill();
-
-                    // 노드에 흰색 두꺼운 테두리 넣어서 돋보이게
-                    canvasCtx.lineWidth = 3;
-                    canvasCtx.strokeStyle = "#ffffff";
                     canvasCtx.stroke();
                 }
             }
