@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Hand Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 폰트 적용 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 상단 UI 영역 (Glassmorphism 디자인) -->
+        <header class="glass-panel">
+            <h1>🖐 손 트래킹 웹</h1>
+            <p>모바일에서도 화면 속 손을 인식합니다!</p>
+            <button id="webcamButton" class="start-btn" disabled>
+                <span>모델 로딩 중...</span>
+            </button>
+        </header>
+
+        <!-- 카메라 및 캔버스 화면 영역 -->
+        <div class="video-container">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="output_canvas"></canvas>
+        </div>
+        
+    </div>
+    
+    <!-- JavaScript 모듈 로드 -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
