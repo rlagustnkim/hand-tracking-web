@@ -112,9 +112,11 @@ async function predictWebcam() {
         return;
     }
 
-    // 캔버스 크기를 비디오 원본 비율에 맞춤
-    canvasElement.width = video.videoWidth;
-    canvasElement.height = video.videoHeight;
+    // 캔버스 크기를 비디오 원본 비율에 맞춤 (매 프레임 캔버스 크기를 다시 설정하면 모바일 화면에서 그래픽이 증발하는 버그가 발생함!)
+    if (canvasElement.width !== video.videoWidth || canvasElement.height !== video.videoHeight) {
+        canvasElement.width = video.videoWidth;
+        canvasElement.height = video.videoHeight;
+    }
 
     let startTimeMs = performance.now();
     
